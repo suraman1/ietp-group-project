@@ -22,10 +22,14 @@ if (signup) {
         }),
       });
       const data = await response.json();
+
       if (data.success) {
-        window.location.href = "/login.html";
+        await showToast("Account created!");
+        setTimeout(() => {
+          window.location.href = "/login.html";
+        }, 2000);
       } else {
-        alert("Registraion failed");
+        errorElement.textContent = data.message;
       }
     } catch (err) {
       errorElement.textContent = err.message;
@@ -48,13 +52,37 @@ if (login) {
         }),
       });
       const data = await response.json();
+
       if (data.success) {
-        window.location.href = "/welcome.html";
+        await showToast("Login successful!");
+        setTimeout(() => {
+          window.location.href = "/welcome.html";
+        }, 2000);
       } else {
-        alert("Login failed");
+        errorElement.textContent = data.message;
       }
     } catch (err) {
       errorElement.textContent = err.message;
     }
   });
 }
+
+const showToast = async (message, type = "success") => {
+  const oldOne = document.querySelector(".toast");
+  if (oldOne) oldOne.remove();
+  const toast = document.createElement("div");
+  toast.className = `toast ${type}`;
+  toast.textContent = message;
+  document.body.appendChild(toast);
+
+  requestAnimationFrame(() => {
+    toast.classList.add("show");
+  }, 10000);
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+    setTimeout(() => {
+      toast.remove();
+    }, 3000);
+  }, 5000);
+};

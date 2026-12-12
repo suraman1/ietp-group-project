@@ -1,21 +1,20 @@
 const getMe = async () => {
-    try {
-        const response = await fetch("/me");
-        const data = response.json();
+  try {
+    const response = await fetch("/me");
+    const data = await response.json();
 
-        if (!data.success) {
-            window.location.href = "login.html";
-            return;
-        }
-        document.getElementById("welcomeTitle").textContent =
-          `Welcome, ${data.full_name}.`;
-        document.getElementById("userGreeting").textContent = data.full_name || "";
-        document.getElementById("year").textContent = new Date().getFullYear();
-
-    } catch (error) {
-        console.error(error);
+    if (!response.ok || !data.success) {
+      window.location.replace = "login.html";
+      return;
     }
-}
+    document.getElementById("welcomeTitle").textContent =
+      `Welcome, ${data.full_name}.`;
+    document.getElementById("userGreeting").textContent = data.full_name || "";
+    document.getElementById("year").textContent = new Date().getFullYear();
+  } catch (error) {
+    console.error(`Authentication failed`, error);
+  }
+};
 
 getMe();
 
@@ -27,12 +26,11 @@ document.getElementById("logoutButton").addEventListener("click", async () => {
     });
     const data = await response.json();
     if (data.success) {
-      sessionStorage.removeItem("user");
       window.location.href = "/index.html";
     } else {
-      alert("Logout failed");
+        alert("Logout failed");
     }
   } catch (err) {
-    errEl.textContent = err.message;
+    errorElement.textContent = err.message;
   }
 });

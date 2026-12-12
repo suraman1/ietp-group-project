@@ -61,6 +61,33 @@ p {
   color: var(--muted);
   margin: 0 0 16px;
 }
+.toast {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  background: #16a32a;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0 , 0 , 0.5);
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(-15px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+.toast.success {
+    background: #16a32a;
+}
+.toast.error {
+    background: #dc2626;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
 .site-header,
 .auth-header {
   height: 82px;
