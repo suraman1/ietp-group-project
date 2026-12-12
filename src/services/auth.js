@@ -1,29 +1,41 @@
 const db = require("../config/db");
 const bcrypt = require("bcrypt");
-const jwt = require("jsonwebtoken");
 
-const register = async (req, res) => {
-  const { full_name, email, passowrd } = req.body;
+const register = async (req, res, next) => {
+  const { full_name, email, password } = req.body;
 
   try {
-    const passowrdHash = bcrypt.hash(passowrd, 10);
-
-    await db.query("insert into users where full_name= $1, email=$2, password=$3, role=$4", [
-      full_name, email, passowrdHash, 'user'
+    const { rows } = await db.query("select * from users where email=$1", [
+      email,
     ]);
+
+    if (rows.length > 0) {
+      return res.status(400).json({
+        success: false,
+        message: "User already exits",
+      });
+    }
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    await db.query(
+      "insert into users(full_name, email, passwordHash, role) values($1, $2, $3, $4)",
+      [full_name, email, passwordHash, "user"],
+    );
 
     return res.status(201).json({
       success: true,
-      message: "User account created!"
+      message: "User account created!",
     });
   } catch (error) {
-    console.log(error);
-    next();
+    return res.status(500).json({
+      success: true,
+      message: "Registration failed!",
+    });
   }
 };
 
-const login = async (req, res) => {
-  const { email, passowrd } = req.body;
+const login = async (req, res, next) => {
+  const { email, password } = req.body;
 
   try {
     const { rows } = await db.query("select * from users where email=$1", [
@@ -39,7 +51,7 @@ const login = async (req, res) => {
       });
     }
 
-    const isValidPassowrd = await bcrypt.compare(passowrd, user.passowrdHash);
+    const isValidPassowrd = await bcrypt.compare(password, user.passwordhash);
 
     if (!isValidPassowrd) {
       return res.status(401).json({
@@ -48,30 +60,49 @@ const login = async (req, res) => {
       });
     }
 
-    const token = jwt.sign(
-      {
-        sub: user.id,
-        email: user.email,
-        role: user.role,
-        full_name: user.full_name,
-      },
-      process.env.JWT_SECRET,
-      { expiresIn: "8h" },
-    );
+    req.session.user = user;
 
-    res.status(200).json({
+    return res.status(200).json({
       success: true,
-      token: token,
-      user: {
-        id: user.id,
-        full_name: user.name,
-        email: user.email,
-      },
+      full_name: user.full_name,
+      message: "Login succesful",
     });
   } catch (error) {
-    console.log(error);
-    next();
+    return res.status(400).json({
+      success: true,
+      message: "Login failed!",
+    });
   }
 };
 
-module.exports = { register, login};
+const logout = (req, res) => {
+  req.session.destroy((error) => {
+    if (error) {
+      return res.status(500).json({
+        success: false,
+        message: "Logout failed",
+      });
+    }
+    res.clearCookie("connect.sid");
+    res.status(200).json({
+      success: true,
+      message: "Logged out",
+    });
+  });
+};
+
+const stillLogged = (req, res) => {
+  if (!req.session.user) {
+    return res.status(401).json({
+      success: false,
+      message: "Please log in",
+    });
+  }
+  
+  res.status(200).json({
+    success: true,
+    message: "User already logged in",
+    full_name: req.session.user.full_name,
+  });
+};
+module.exports = { register, login, logout, stillLogged };

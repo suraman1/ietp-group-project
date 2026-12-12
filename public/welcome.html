@@ -1,11 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome</title>
-</head>
-<body>
-    <p>Welcome </p>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your Materna space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header dashboard-header">
+      <a class="brand" href="welcome.html"
+        ><span class="brand-mark">M</span><span>materna</span></a
+      >
+      <nav class="main-nav">
+        <a href="#resources">Resources</a><a href="#support">Support</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-greeting" id="userGreeting">Welcome</span
+        ><button
+          class="button button-outline button-small"
+          id="logoutButton"
+          type="button"
+        >
+          Log out
+        </button>
+      </div>
+    </header>
+    <main class="dashboard-main section-wrap">
+      <section class="dashboard-welcome">
+        <div>
+          <span class="eyebrow"
+            ><span class="eyebrow-dot"></span> Your Materna space</span
+          >
+          <h1 id="welcomeTitle">Welcome to Materna.</h1>
+          <p>
+            Find helpful pregnancy information and explore the support options
+            available through your community.
+          </p>
+        </div>
+        <div class="welcome-symbol">♡</div>
+      </section>
+      <section class="dashboard-grid" id="resources">
+        <article class="dashboard-card dashboard-card-featured">
+          <span class="feature-icon lavender">✦</span
+          ><span class="card-kicker">LEARN</span>
+          <h2>Pregnancy information</h2>
+          <p>
+            Explore educational resources about pregnancy, wellbeing and
+            preparing for antenatal visits.
+          </p>
+          <a class="text-link" href="#support"
+            >Explore resources <span>→</span></a
+          >
+        </article>
+        <article class="dashboard-card">
+          <span class="feature-icon mint">⌖</span
+          ><span class="card-kicker">CONNECT</span>
+          <h2>Connect with care</h2>
+          <p>
+            Find out how to reach a participating healthcare team or community
+            support point.
+          </p>
+          <a class="text-link" href="#support"
+            >View support options <span>→</span></a
+          >
+        </article>
+        <article class="dashboard-card">
+          <span class="feature-icon peach">▣</span
+          ><span class="card-kicker">PREPARE</span>
+          <h2>Prepare for a visit</h2>
+          <p>
+            Make a note of questions you may want to discuss with your
+            healthcare professional.
+          </p>
+          <a class="text-link" href="#support">Get prepared <span>→</span></a>
+        </article>
+      </section>
+      <section class="support-banner" id="support">
+        <div>
+          <span class="eyebrow">We're here to help</span>
+          <h2>Need personal medical advice?</h2>
+          <p>
+            Please contact a qualified healthcare professional. If you think you
+            may be experiencing an emergency, seek urgent local medical care.
+          </p>
+        </div>
+        <span class="support-heart">+</span>
+      </section>
+      <p class="notice">
+        Materna is an information and connection platform. It does not diagnose
+        conditions, monitor emergencies or replace antenatal care from a
+        qualified professional.
+      </p>
+    </main>
+    <footer class="site-footer">
+      <a class="brand" href="welcome.html"
+        ><span class="brand-mark">M</span><span>materna</span></a
+      ><span>© <span id="year"></span> Materna</span
+      ><a href="index.html">Public home</a>
+    </footer>
+    <script src="js/dashboard.js"></script>
+  </body>
 </html>
