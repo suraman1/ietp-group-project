@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Enate doctor dashboard for reviewing kiosk maternal monitoring readings.">
+  <title>Doctor dashboard | Enate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header dashboard-header">
+  <a class="brand" href="index.html"><span class="brand-mark">E</span><span>Enate</span></a>
+  <a class="back-link" href="index.html">← Back to Home</a>
+</header>
+
+<main class="page-wrap dashboard-main">
+  <section class="dashboard-heading">
+    <div><span class="eyebrow">ENATE · CLINICIAN VIEW</span><h1>Maternal monitoring</h1><p>Review kiosk readings, patient history and readings requiring clinical attention.</p></div>
+    <div class="live-label"><span class="live-dot"></span> API connected when available</div>
+  </section>
+
+  <section class="stat-grid" aria-label="Dashboard summary">
+    <article class="stat-card"><span class="stat-icon mint-icon">♧</span><span class="stat-label">Registered patients</span><strong id="totalCount">—</strong><small>Patient records</small></article>
+    <article class="stat-card"><span class="stat-icon blue-icon">◷</span><span class="stat-label">Recent readings</span><strong id="readingCount">—</strong><small>Readings in the latest response</small></article>
+    <article class="stat-card"><span class="stat-icon peach-icon">!</span><span class="stat-label">Needs review</span><strong id="attentionCount">—</strong><small>Open alerts</small></article>
+    <article class="stat-card"><span class="stat-icon lilac-icon">✓</span><span class="stat-label">Urgent alerts</span><strong id="urgentCount">—</strong><small>Require prompt review</small></article>
+  </section>
+
+  <section class="alert-panel">
+    <div class="panel-heading"><div><h2>Active alerts</h2><p>Review these alerts using your clinical procedures.</p></div><span class="record-count" id="alertCount">0 alerts</span></div>
+    <div id="alertList" class="alert-list"><p class="muted-message">Loading alerts…</p></div>
+  </section>
+
+  <section class="dashboard-content">
+    <div class="records-panel">
+      <div class="panel-heading"><div><h2>Patients</h2><p>Select a patient to review their latest readings and history.</p></div><span class="record-count" id="recordCount">0 patients</span></div>
+      <div class="toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search name or patient ID…" aria-label="Search patients"></label>
+        <select id="statusFilter" aria-label="Filter patients by status">
+          <option value="all">All statuses</option><option value="Normal">Normal</option><option value="Needs attention">Needs attention</option><option value="Urgent">Urgent</option><option value="No readings">No readings</option>
+        </select>
+      </div>
+      <div class="record-list" id="recordList" aria-live="polite"><p class="muted-message">Loading patients…</p></div>
+    </div>
+    <aside class="detail-panel" id="detailPanel" aria-live="polite">
+      <div class="empty-detail"><span class="empty-icon">♡</span><h2>Select a patient</h2><p>Patient details, latest kiosk measurements and previous readings will appear here.</p></div>
+    </aside>
+  </section>
+  <p class="disclaimer"><strong>Prototype notice:</strong> This dashboard is an interface for a project prototype. It does not replace clinical assessment. Configure and validate all alert rules with qualified clinicians before using real patient data.</p>
+</main>
+<footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">E</span><span>Enate</span></a><span>© <span data-year></span> Enate · IETP Group 93</span><a href="index.html">Back to Home</a></footer>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
