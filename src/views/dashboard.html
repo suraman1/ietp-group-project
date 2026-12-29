@@ -8,25 +8,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 <header class="site-header dashboard-header">
-  <a class="brand" href="index.html"><span class="brand-mark">E</span><span>Enate</span></a>
-  <a class="back-link" href="index.html">← Back to Home</a>
+  <a class="brand" href="/index.html"><span class="brand-mark">E</span><span>Enate</span></a>
+  <div><span id="who"></span> <button class="link-button" id="logout" type="button">Log out</button></div>
 </header>
 
 <main class="page-wrap dashboard-main">
   <section class="dashboard-heading">
     <div><span class="eyebrow">ENATE · CLINICIAN VIEW</span><h1>Maternal monitoring</h1><p>Review kiosk readings, patient history and readings requiring clinical attention.</p></div>
-    <div class="live-label"><span class="live-dot"></span> API connected when available</div>
+    <div class="live-label"><span class="live-dot"></span> Refreshes every 30 seconds</div>
   </section>
 
   <section class="stat-grid" aria-label="Dashboard summary">
     <article class="stat-card"><span class="stat-icon mint-icon">♧</span><span class="stat-label">Registered patients</span><strong id="totalCount">—</strong><small>Patient records</small></article>
-    <article class="stat-card"><span class="stat-icon blue-icon">◷</span><span class="stat-label">Recent readings</span><strong id="readingCount">—</strong><small>Readings in the latest response</small></article>
+    <article class="stat-card"><span class="stat-icon blue-icon">◷</span><span class="stat-label">Recent readings</span><strong id="readingCount">—</strong><small>Patients with a reading in 24 h</small></article>
     <article class="stat-card"><span class="stat-icon peach-icon">!</span><span class="stat-label">Needs review</span><strong id="attentionCount">—</strong><small>Open alerts</small></article>
-    <article class="stat-card"><span class="stat-icon lilac-icon">✓</span><span class="stat-label">Urgent alerts</span><strong id="urgentCount">—</strong><small>Require prompt review</small></article>
+    <article class="stat-card"><span class="stat-icon lilac-icon">○</span><span class="stat-label">No readings</span><strong id="emptyCount">—</strong><small>Patients yet to submit</small></article>
   </section>
 
   <section class="alert-panel">
@@ -40,7 +40,7 @@
       <div class="toolbar">
         <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search name or patient ID…" aria-label="Search patients"></label>
         <select id="statusFilter" aria-label="Filter patients by status">
-          <option value="all">All statuses</option><option value="Normal">Normal</option><option value="Needs attention">Needs attention</option><option value="Urgent">Urgent</option><option value="No readings">No readings</option>
+          <option value="all">All statuses</option><option value="Needs attention">Needs attention</option><option value="No open alerts">No open alerts</option><option value="No readings">No readings</option>
         </select>
       </div>
       <div class="record-list" id="recordList" aria-live="polite"><p class="muted-message">Loading patients…</p></div>
@@ -49,9 +49,12 @@
       <div class="empty-detail"><span class="empty-icon">♡</span><h2>Select a patient</h2><p>Patient details, latest kiosk measurements and previous readings will appear here.</p></div>
     </aside>
   </section>
+  <div class="form-message" id="formMessage" role="alert"></div>
   <p class="disclaimer"><strong>Prototype notice:</strong> This dashboard is an interface for a project prototype. It does not replace clinical assessment. Configure and validate all alert rules with qualified clinicians before using real patient data.</p>
 </main>
-<footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">E</span><span>Enate</span></a><span>© <span data-year></span> Enate · IETP Group 93</span><a href="index.html">Back to Home</a></footer>
-<script src="js/dashboard.js"></script>
+<footer class="site-footer"><a class="brand" href="/index.html"><span class="brand-mark">E</span><span>Enate</span></a><span>© <span data-year></span> Enate · IETP Group 93</span><a href="/index.html">Back to Home</a></footer>
+<script src="/js/script.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/dashboard.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 const auth = {
-    email: {
+  email: {
     in: ["body"],
     notEmpty: {
       errorMessage: "Email is required",
@@ -20,6 +20,6 @@ const auth = {
       errorMessage: "Password must be atleast 8 characters long",
     },
   },
-}
+};
 
 module.exports = auth;

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | Enate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <p class="demo-banner">Student project demo only. Do not enter real medical information or a password you use elsewhere.</p>
+  <header class="auth-header">
+    <a class="brand" href="index.html"><span class="brand-mark">E</span><span>Enate</span></a>
+    <a class="back-link" href="index.html">← Back to home</a>
+  </header>
+  <main class="auth-layout signup-layout">
+    <section class="auth-aside">
+      <span class="eyebrow">A little closer to care</span>
+      <h1>Let’s make your<br>journey connected.</h1>
+      <p>Create an Enate account to get your unique ID. Patients and doctors receive different ID prefixes.</p>
+      <div class="aside-note"><span>✦</span><p>Keep the ID shown after registration. You will use it whenever you log in.</p></div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-panel-heading"><h2>Create account</h2><p>Enter your details to generate your Enate ID.</p></div>
+      <form class="auth-form" id="signupForm">
+        <label for="role">Account type</label>
+        <select id="role" name="role" required>
+          <option value="patient">Patient</option>
+          <option value="doctor">Doctor</option>
+        </select>
+        <label for="full_name">Full name</label>
+        <input id="full_name" name="full_name" minlength="3" maxlength="100" type="text" autocomplete="name" placeholder="Your full name" required>
+        <div id="staffField" class="conditional-field" hidden>
+          <label for="staff_code">Staff code</label>
+          <input id="staff_code" name="staff_code" type="password" autocomplete="off" placeholder="Code given to clinic staff">
+        </div>
+        <label for="password">Password</label>
+        <input id="password" name="password" maxlength="72" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+        <label for="confirm_password">Confirm password</label>
+        <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again" required>
+        <p class="field-hint">Use at least 8 characters.</p>
+        <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+        <button class="button button-primary button-full" type="submit">Create account</button>
+      </form>
+      <section class="registration-success" id="registrationSuccess" hidden aria-live="polite">
+        <span class="success-mark">✓</span>
+        <h3>Account created</h3>
+        <p>Your generated Enate ID is:</p>
+        <strong class="generated-id" id="generatedId"></strong>
+        <p class="field-hint">Write this ID down. You will use it to log in.</p>
+        <a class="button button-primary button-full" href="login.html">Continue to log in</a>
+      </section>
+      <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

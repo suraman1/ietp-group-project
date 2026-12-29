@@ -12,22 +12,14 @@ pool.on("error", (error) => {
   console.error(`Database error ocurred! ${error}`);
 });
 
+// Errors are thrown on purpose: the server must not start with a broken database.
 const initDB = async () => {
-    try {
-        const schemaPath = path.join(__dirname, "..", "db", "schema.sql");
-        if (!fs.existsSync(schemaPath)) {
-            console.error(`DB initialization failed!`);
-            return;
-        }
-        const schema = fs.readFileSync(schemaPath, 'utf8');
-        await pool.query(schema);
-    } catch (error) {
-        console.error(error);
-    }
-}
+  const schemaPath = path.join(__dirname, "..", "db", "schema.sql");
+  await pool.query(fs.readFileSync(schemaPath, "utf8"));
+};
 
 module.exports = {
   query: (text, params) => pool.query(text, params),
   pool,
-  initDB
+  initDB,
 };

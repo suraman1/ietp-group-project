@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My readings | Enate</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="patient-header">
+  <a class="patient-logo" href="/index.html">Enate</a>
+  <nav class="patient-nav"><span id="who"></span><button class="link-button" id="logout" type="button">Log out</button></nav>
+</header>
+<main class="patient-dashboard">
+  <section class="patient-account"><h2>My account</h2><p id="account">Loading…</p></section>
+  <section class="patient-overview">
+    <h2>Add a reading</h2>
+    <form class="auth-form" id="readingForm">
+      <div class="patient-reading-grid">
+        <label>Temperature (°C)<input name="temperature" type="number" min="30" max="45" step="0.1" required></label>
+        <label>Heart rate (bpm)<input name="heart_rate" type="number" min="30" max="250" step="1" required></label>
+        <label>Kick count<input name="kick_count" type="number" min="0" max="500" step="1" required></label>
+        <button class="button button-primary button-full" type="submit">Save reading</button>
+      </div>
+      <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+  <div class="patient-dashboard-grid">
+    <section class="patient-panel"><h2>From my doctor</h2><ul class="plain-list" id="notes"></ul></section>
+    <section class="patient-panel"><h2>Alerts</h2><ul class="plain-list" id="alerts"></ul></section>
+  </div>
+  <section class="patient-history"><h2>Reading history</h2><div class="history-wrap" id="readings"></div></section>
+</main>
+<script src="/js/common.js"></script>
+<script src="/js/patient.js"></script>
+</body>
+</html>
