@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My care | Enate</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header dashboard-header">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">E</span><span>Enate</span></a
+      >
+      <nav class="header-actions">
+        <a class="back-link" href="index.html">⟵ Back to Home</a
+        ><button class="button button-outline button-small" id="patientLogout">
+          Log out
+        </button>
+      </nav>
+    </header>
+    <main class="page-wrap dashboard-main">
+      <section class="dashboard-heading">
+        <div>
+          <span class="eyebrow">ENATE · MY CARE</span>
+          <h1 id="welcome">Your care account</h1>
+          <p>
+            Your doctor’s shared instructions, monitoring history and next
+            clinic visit.
+          </p>
+        </div>
+        <span class="record-count" id="patientCodeLabel"></span>
+      </section>
+      <section class="stat-grid">
+        <article class="stat-card">
+          <span class="stat-label">Your doctor</span
+          ><strong id="doctorName">—</strong
+          ><small>Your assigned clinician</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Pregnancy week</span
+          ><strong id="pregnancyWeek">—</strong
+          ><small>Ask your care team if unsure</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Next clinic visit</span
+          ><strong id="nextVisit">—</strong
+          ><small>Attend monthly even when readings are normal</small>
+        </article>
+      </section>
+      <section class="records-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Doctor recommendations & prescriptions</h2></br>
+
+            <p> Only the notes your doctor has marked visible to you appear here.</p><br>
+          </div>
+        </div>
+        <div id="patientNotes" class="notes-list">
+          <p class="muted-message">Loading…</p>
+        </div>
+      </section>
+      <section class="records-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>My recent readings</h2>
+            <p>Measurements recorded at the clinic kiosk.</p>
+          </div>
+        </div>
+        <div id="patientReadings" class="history-wrap"></div>
+      </section>
+
+      <section class="records-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Account settings</h2>
+            <p>
+              You can close your patient portal access. Your medical history
+              remains available to your care team.
+            </p>
+          </div>
+        </div>
+        <button class="button button-outline" id="closeAccount">
+          Close my patient account
+        </button>
+        <p id="accountMessage" role="status"></p>
+      </section>
+      <p class="disclaimer">
+        <strong>Important:</strong> This portal does not assess emergencies. If
+        clinic staff or your doctor tells you to seek urgent attention, follow
+        that instruction immediately. Do not skip your monthly in-person
+        appointment.
+      </p>
+    </main>
+<script src="js/language.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/patient.js"></script>
+  </body>
+</html>

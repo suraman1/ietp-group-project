@@ -1,66 +1,24 @@
-const api = async (url, method = "GET", body) => {
-  const res = await fetch(url, {
+async function api(url, method = "GET", body) {
+  const response = await fetch(url, {
     method,
     headers: body ? { "Content-Type": "application/json" } : {},
-    body: body && JSON.stringify(body),
+    body: body ? JSON.stringify(body) : undefined,
   });
-  if (res.status === 401) location.assign("/login.html");
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error);
+  const data = await response.json().catch(() => ({}));
+  if (response.status === 401 && url !== "/login") {
+    location.href = "login.html?next=" + encodeURIComponent(location.pathname.slice(1));
+  }
+  if (!response.ok) throw new Error(data.error || "Request failed (" + response.status + ")");
   return data;
-};
-const $ = (id) => document.getElementById(id);
-const el = (tag, text, cls) => {
+}
+
+function el(tag, className, ...children) {
   const node = document.createElement(tag);
-  if (text != null) node.textContent = text;
-  if (cls) node.className = cls;
+  if (className) node.className = className;
+  node.append(...children.filter((child) => child !== null && child !== undefined));
   return node;
-};
-const when = (d) => new Date(d).toLocaleString();
-const fill = (list, items, render, empty) =>
-  list.replaceChildren(
-    ...(items.length ? items.map(render) : [el("li", empty)]),
-  );
+}
 
-const showReadings = (box, rows) => {
-  if (!rows.length) return box.replaceChildren(el("p", "No readings yet."));
-  const table = el("table", null, "history-table");
-  const row = (cells, tag) => {
-    const tr = el("tr");
-    cells.forEach((c) => tr.append(el(tag, c)));
-    return tr;
-  };
-  table.append(
-    row(["Time", "Temp °C", "Heart bpm", "Kicks"], "th"),
-    ...rows.map((r) =>
-      row(
-        [when(r.recorded_at), r.temperature, r.heart_rate, r.kick_count],
-        "td",
-      ),
-    ),
-  );
-  box.replaceChildren(table);
-};
-const noteItem = (n) =>
-  el(
-    "li",
-    `${n.kind}: ${n.details} (Dr. ${n.doctor_name}, ${when(n.created_at)})`,
-  );
-const alertText = (a) =>
-  `${a.message} ${when(a.created_at)}. ${a.is_resolved ? `Reviewed by ${a.resolved_by_name}.` : "Waiting for doctor review."}`;
-const alertItem = (a) =>
-  el("li", alertText(a), a.is_resolved ? "" : "open-alert");
-
-const fail = (err) => {
-  const box = $("formMessage");
-  if (box) {
-    box.className = "form-message is-error";
-    box.textContent = err.message;
-  } else alert(err.message);
-};
-
-document.addEventListener("click", async (e) => {
-  if (e.target.id !== "logout") return;
-  await api("/api/auth/logout", "POST").catch(fail);
-  location.assign("/index.html");
-});
+const byId = (id) => document.getElementById(id);
+const show = (value, unit = "") => (value === null || value === undefined ? "—" : Number(value) + unit);
+document.querySelectorAll("[data-year]").forEach((node) => (node.textContent = new Date().getFullYear()));

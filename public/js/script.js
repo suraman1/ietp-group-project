@@ -1,8 +1,10 @@
+const toggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".site-nav");
+if (toggle && nav) {
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(nav.classList.toggle("open")));
+  });
+}
 document
   .querySelectorAll("[data-year]")
-  .forEach((n) => (n.textContent = new Date().getFullYear()));
-const toggle = document.querySelector(".menu-toggle");
-toggle?.addEventListener("click", () => {
-  const open = document.querySelector(".site-nav").classList.toggle("open");
-  toggle.setAttribute("aria-expanded", String(open));
-});
+  .forEach((el) => (el.textContent = new Date().getFullYear()));

@@ -4,7 +4,7 @@ services:
     ports:
       - "3500:3500"
     environment:
-      DB_URL: postgresql://postgres:postgres@db:5432/mydb
+      DB_URL: ${DB_URL}
       SESSION_SECRET: ${SESSION_SECRET:-local-dev-only-change-me}
       DOCTOR_CODE: ${DOCTOR_CODE:-local-doctor-code}
       KIOSK_API_KEY: ${KIOSK_API_KEY:-local-kiosk-key}

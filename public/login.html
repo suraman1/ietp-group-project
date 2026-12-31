@@ -1,46 +1,71 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Log in | Enate</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body class="auth-page">
-  <p class="demo-banner">Student project demo only. Do not enter a password you use elsewhere.</p>
-  <header class="auth-header">
-    <a class="brand" href="index.html"><span class="brand-mark">E</span><span>Enate</span></a>
-    <a class="back-link" href="index.html">← Back to home</a>
-  </header>
-  <main class="auth-layout">
-    <section class="auth-aside">
-      <span class="eyebrow">Welcome to Enate</span>
-      <h1>Your care journey<br>continues here.</h1>
-      <p>Sign in with your Enate ID to access the platform. Patients and doctors use the same login page.</p>
-      <div class="aside-note"><span>♡</span><p>Use your patient ID (PT-xxxxxx) or doctor ID (DR-xxxxxx), together with your password.</p></div>
-    </section>
-    <section class="auth-panel">
-      <div class="auth-panel-heading"><h2>Log in</h2><p>Enter your Enate ID (or name) and password.</p></div>
-      <form class="auth-form" id="loginForm">
-        <label for="role">Account type</label>
-        <select id="role" name="role">
-          <option value="patient">Patient</option>
-          <option value="doctor">Doctor</option>
-        </select>
-        <label for="identifier">ID or full name</label>
-        <input id="identifier" name="identifier" type="text" autocomplete="username" placeholder="e.g. PT-123456" required>
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-        <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
-        <button class="button button-primary button-full" type="submit">Log in</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Shared Enate login for doctors, kiosk staff and patients"
+    />
+    <title>Login | Enate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header dashboard-header">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">E</span><span>Enate</span></a
+      >
+      <nav class="header-actions">
+        <a class="back-link" href="index.html">⟵ Back to Home</a
+        ><a class="back-link" href="register.html">Create Account</a>
+      </nav>
+    </header>
+    <main class="page-wrap form-page">
+      <form class="form-card" id="loginForm" autocomplete="on">
+        <span class="eyebrow">ENATE · SECURE ACCESS</span>
+        <h1>Log in</h1>
+        <label
+          >Your id<input
+            id="loginId"
+            type="text"
+            required
+            maxlength="120"
+            placeholder="Enter your ID"
+            autocomplete="username"
+        /></label>
+        <div id="passwordFields">
+          <label id="passwordLabel"
+            >Password<input
+              id="password"
+              placeholder="Enter your Password"
+              type="password"
+              autocomplete="current-password"
+          /></label>
+          <label id="confirmLabel" hidden
+            >Confirm password<input
+              id="confirmPassword"
+              type="password"
+              minlength="8"
+              autocomplete="new-password"
+          /></label>
+        </div>
+        <button class="button button-primary" id="loginSubmit" type="submit">
+          Log in
+        </button>
+        <p id="message" role="alert" aria-live="polite"></p>
+        <p  id="create-account">
+          Don't you have an account? <a href="register.html">Create account</a>.
+        </p>
       </form>
-      <p class="auth-switch">Don't have an account? <a href="signup.html">Create one</a></p>
-    </section>
-  </main>
-  <script src="js/script.js"></script>
-  <script src="js/auth.js"></script>
-</body>
+    </main>
+<script src="js/language.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/login.js"></script>
+  </body>
 </html>

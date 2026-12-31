@@ -1,51 +1,42 @@
-const router = require("express").Router();
 const { rateLimit } = require("express-rate-limit");
+const router = require("express").Router();
+const patients = require("../services/patient");
+const kiosk = require("../services/kiosk");
 const auth = require("../services/auth");
-const patient = require("../services/patient");
-const doctor = require("../services/doctor");
-const { requireRole } = require("../middleware/auth");
+const {
+  requireAuth,
+  requireDoctor,
+  requirePatient,
+  requireKioskStaff,
+  requireDevice,
+  requireDeviceOrStaff,
+} = require("../middleware/auth");
 
-const authLimit = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 30,
-  message: { error: "Too many attempts. Try again in a few minutes." },
-});
+const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10 });
+const deviceLimiter = rateLimit({ windowMs: 60 * 1000, limit: 60 });
 
-// Separate limit so kiosk traffic and logins don't use up each other's quota.
-const kioskLimit = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 200,
-  message: { error: "Too many readings. Try again in a few minutes." },
-});
+router.post("/register", loginLimiter, auth.register);
+router.post("/login", loginLimiter, auth.login);
+router.get("/patient/me", requirePatient, patients.patientPortalMe);
+router.delete("/patient/account", requirePatient, patients.closePatientPortal);
+router.post("/logout", auth.logout);
+router.get("/me", requireAuth, auth.stillLogged);
 
-router.post("/api/auth/register", authLimit, auth.register);
-router.post("/api/auth/login", authLimit, auth.login);
-router.post("/api/auth/logout", auth.logout);
+router.post("/device/live", deviceLimiter, requireDevice, kiosk.receiveLive);
+router.post("/kiosk/identify", requireKioskStaff, patients.identifyForKiosk);
+router.post("/kiosk/start", requireKioskStaff, kiosk.start);
+router.get("/kiosk/live", requireKioskStaff, kiosk.getLive);
+router.post("/kiosk/save", requireKioskStaff, kiosk.save);
 
-router.get("/api/patient/me", requireRole("patient"), patient.me);
-router.post(
-  "/api/patient/readings",
-  requireRole("patient"),
-  patient.addReading,
-);
-router.post("/api/kiosk/readings", kioskLimit, patient.kioskReading);
-
-router.get("/api/doctor/patients", requireRole("doctor"), doctor.listPatients);
-router.get(
-  "/api/doctor/patients/:id",
-  requireRole("doctor"),
-  doctor.getPatient,
-);
-router.post(
-  "/api/doctor/patients/:id/notes",
-  requireRole("doctor"),
-  doctor.addNote,
-);
-router.get("/api/doctor/alerts", requireRole("doctor"), doctor.listAlerts);
-router.patch(
-  "/api/doctor/alerts/:id/resolve",
-  requireRole("doctor"),
-  doctor.resolveAlert,
-);
+router.post("/patients", requireDoctor, patients.register);
+router.post("/readings", requireDeviceOrStaff, patients.submitReading);
+router.get("/patients", requireDoctor, patients.getAllPatients);
+router.get("/patients/:id", requireDoctor, patients.getAPatient);
+router.put("/patients/:id", requireDoctor, patients.updatePatient);
+router.get("/patients/:id/readings", requireDoctor, patients.getAllReadings);
+router.post("/patients/:id/notes", requireDoctor, patients.addNote);
+router.get("/patients/:id/notes", requireDoctor, patients.getNotes);
+router.get("/alerts", requireDoctor, patients.getAllAlerts);
+router.patch("/alerts/:id/resolve", requireDoctor, patients.resolveAlert);
 
 module.exports = router;

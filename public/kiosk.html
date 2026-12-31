@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kiosk">
+  <title>Kiosk | Enate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header dashboard-header">
+  <a class="brand" href="index.html"><span class="brand-mark">E</span><span>Enate</span></a>
+  <nav class="header-actions">
+    <a class="back-link" href="index.html">Back to Home</a>
+    <button class="button button-outline button-small" id="staffLogout" type="button">Log out</button>
+  </nav>
+</header>
+<main class="page-wrap form-page">
+  <form class="form-card" id="startForm" autocomplete="off">
+    <h1>Patient check-in</h1><p>Enter the patient ID and first name to find their existing record.</p>
+    <label>Patient ID<input name="patient_code" required maxlength="30" placeholder="PT-000001"></label>
+    <label>First name<input name="first_name" required maxlength="60" placeholder="Enter first name"></label>
+    <button class="button button-primary">Start check</button>
+  </form>
+
+  <form class="form-card" id="checkForm" hidden autocomplete="off">
+    <h1 id="who"></h1>
+    <section id="doctorInstructions" class="records-panel" hidden aria-live="polite"><h2>Doctor instructions</h2><div id="instructionList"></div></section>
+    <div class="reading-grid">
+      <div class="reading-card"><span>Heart rate</span><strong id="hr">—</strong></div>
+      <div class="reading-card"><span>SpO₂</span><strong id="spo2">—</strong></div>
+      <div class="reading-card"><span>Temperature</span><strong id="temp">—</strong></div>
+    </div>
+    <label>Baby movement count (leave empty if not counted)<input id="kicks" type="number" min="0" max="500"></label>
+    <label class="check-row"><input id="reduced" type="checkbox"> The baby is moving less than usual</label>
+    <label>Write how you are feeling (optional)<textarea id="feelings" rows="4" maxlength="1000" placeholder="Write here in your own words"></textarea></label>
+    <p>If you have bleeding, severe pain, a bad headache or trouble breathing, tell a nurse now. Do not wait.</p>
+    <button class="button button-primary" id="save" disabled>Save reading</button>
+    <button class="button button-outline" id="finish" type="button">Finish / next patient</button>
+  </form>
+  <p class="kiosk-message" id="message" role="alert"></p>
+  <section class="danger-signs">
+    <h2>Danger signs: tell a nurse immediately</h2>
+    <ul>
+      <li>Severe headache that does not go away</li>
+      <li>Dizziness or fainting</li>
+      <li>Blurred vision or other changes in sight</li>
+      <li>Fever (38 °C or higher)</li>
+      <li>Difficulty breathing</li>
+      <li>Chest pain or a racing heart</li>
+      <li>Severe belly pain</li>
+      <li>Severe nausea and vomiting</li>
+      <li>The baby is moving less or has stopped moving</li>
+      <li>Bleeding or fluid leaking from the vagina</li>
+      <li>Heavy swelling of the face or hands</li>
+      <li>Swelling, redness or pain in a leg</li>
+      <li>Fits (convulsions)</li>
+      <li>Extreme tiredness</li>
+      <li>Thoughts of harming yourself or the baby</li>
+    </ul>
+  </section>
+  <p class="disclaimer">Headache, blurred vision, bleeding, pain, fever or less baby movement: get care now, whatever this screen shows. Blood pressure is not measured here.</p>
+</main>
+<script src="js/language.js"></script>
+<script src="js/common.js"></script>
+<script src="js/kiosk.js"></script>
+</body>
+</html>

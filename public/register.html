@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Authorized Enate doctor and kiosk staff account creation"
+    />
+    <title>Create account | Enate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header dashboard-header">
+      <a class="brand" href="index.html"
+        ><span class="brand-mark">E</span><span>Enate</span></a
+      >
+      <nav class="header-actions">
+        <a class="back-link" href="index.html">⟵ Back to Home</a
+        ><a class="back-link" href="login.html"
+          >Log in</a
+        >
+      </nav>
+    </header>
+    <main class="page-wrap form-page">
+      <form class="form-card" id="registerForm" autocomplete="on">
+        <span class="eyebrow">ENATE · AUTHORIZED ACCESS</span>
+        <h1>Create your account</h1>
+        <p>
+          For Staff Use Only
+        </p>
+        <label
+          >Account type<select id="accountRole" required>
+            <option value="doctor">Doctor</option>
+            <option value="kiosk_staff">Kiosk staff</option>
+          </select></label
+        >
+        <label
+          >Full name<input
+            id="fullName"
+            required
+            minlength="2"
+            maxlength="100"
+            autocomplete="name"
+        /></label>
+        <label
+          >Authorization code<input
+            id="authorizationCode"
+            required
+            autocomplete="off"
+        /></label>
+        <label
+          >Create password<input
+            id="password"
+            type="password"
+            required
+            minlength="8"
+            autocomplete="new-password"
+        /></label>
+        <label
+          >Confirm password<input
+            id="confirmPassword"
+            type="password"
+            required
+            minlength="8"
+            autocomplete="new-password"
+        /></label>
+        <button class="button button-primary" type="submit">
+          Create account
+        </button>
+        <p id="registerMessage" role="status" aria-live="polite"></p>
+        <p id="create-account">Already have an account? <a href="login.html">Log in</a>.</p>
+      </form>
+    </main>
+<script src="js/language.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/register.js"></script>
+  </body>
+</html>

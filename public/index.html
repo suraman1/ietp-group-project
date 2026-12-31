@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Enate maternal monitoring kiosk and doctor dashboard project.">
+  <meta name="description" content="Enate maternal monitoring kiosk and care team project.">
   <title>Enate | Maternal monitoring, closer to you</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,9 +18,9 @@
     <a href="#how-it-works">How it works</a>
     <a href="#monitoring">Monitoring</a>
     <a href="#about">About</a>
-    <a href="login.html">Log in</a>
-    <a class="button button-primary button-small" href="signup.html">Create account <span aria-hidden="true">→</span></a>
+    <a href="login.html">Kiosk</a>
   </nav>
+  <a class="button button-primary button-small header-dashboard" href="login.html">Login <span aria-hidden="true">→</span></a>
 </header>
 
 <main>
@@ -28,10 +28,10 @@
     <div class="hero-copy">
       <span class="eyebrow"><span class="eyebrow-dot"></span> Maternal monitoring, closer to home</span>
       <h1>Pregnancy monitoring,<br><span class="text-accent">near your community.</span></h1>
-      <p class="hero-lead">Enate connects community kiosk stations with a doctor dashboard. Mothers can record selected measurements at a kiosk, and care teams can review submitted readings and their history.</p>
+      <p class="hero-lead">Enate connects pregnant women with their existing treating doctors through additional monitoring by trained kiosk staff. Kiosk readings are shared with the doctor, while normal in-person pregnancy care continues.</p>
       <div class="hero-actions">
         <a class="button button-primary" href="#how-it-works">Explore how it works <span aria-hidden="true">→</span></a>
-        <a class="button button-outline" href="signup.html">Create account</a>
+        <a class="button button-outline" href="login.html">Login</a>
       </div>
       <div class="trust-row"><span class="trust-icon">♡</span><span>Designed around mothers, families and community care</span></div>
     </div>
@@ -44,7 +44,10 @@
         <div class="scene-plant plant-right"><i></i><i></i><i></i></div>
         <div class="mother-hair"></div>
         <div class="mother-face"><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="smile"></span></div>
-        <div class="mother-neck"></div><div class="mother-dress"></div><div class="mother-bump"></div><div class="mother-arm"></div>
+        <div class="mother-neck"></div>
+        <div class="mother-dress"></div>
+        <div class="mother-bump"></div>
+        <div class="mother-arm"></div>
       </div>
       <div class="floating-card float-top"><span class="float-icon">♡</span><span><b>Mother-centred care</b><small>Closer to your community</small></span></div>
       <div class="floating-card float-bottom"><span class="float-icon">✓</span><span><b>Connected monitoring</b><small>Readings shared with the care team</small></span></div>
@@ -52,49 +55,60 @@
   </section>
 
   <section class="principles section-wrap" aria-label="Platform principles">
-    <div><strong>Accessible</strong><span>Community-based kiosk stations</span></div>
-    <div><strong>Connected</strong><span>Readings sent to the doctor dashboard</span></div>
+    <div><strong>Accessible</strong><span>Community-based kiosk service</span></div>
+    <div><strong>Connected</strong><span>Readings sent to the care team</span></div>
     <div><strong>Consistent</strong><span>Patient history linked to one record</span></div>
   </section>
 
   <section class="content-section section-wrap" id="monitoring">
     <div class="section-heading">
       <span class="eyebrow">Kiosk monitoring</span>
-      <h2>Three measurements.<br>One connected record.</h2>
+      <h2>Four measurements.<br>One connected record.</h2>
       <p>The kiosk collects selected measurements and sends them to the server, where they are stored against the mother's existing patient record.</p>
     </div>
     <div class="feature-grid">
-      <article class="feature-card"><span class="feature-icon lavender">♥️</span><h3>Heart rate</h3><p>A heart-rate reading is captured at the kiosk and made available for review by the care team.</p></article>
-      <article class="feature-card"><span class="feature-icon mint">◉</span><h3>Temperature</h3><p>The temperature reading is saved with its measurement time and patient record.</p></article>
-      <article class="feature-card"><span class="feature-icon peach">♡</span><h3>Kick count</h3><p>The mother records the kick count for the relevant monitoring period. The doctor can review previous entries.</p></article>
+      <article class="feature-card"><span class="feature-icon lavender">♥</span><h3>Heart rate and blood oxygen (SpO₂)</h3><p>One fingertip sensor reads both. They are saved with the measurement time and patient record.</p></article>
+      <article class="feature-card"><span class="feature-icon mint">🌡</span><h3>Temperature</h3><p>A temperature probe takes a reading at the kiosk, so the care team can watch for a possible fever.</p></article>
+      <article class="feature-card"><span class="feature-icon peach">♡</span><h3>Baby movement</h3><p>The mother records the baby's movements for the relevant monitoring period. The doctor can review previous entries.</p></article>
     </div>
+    <p class="notice"><strong>Clinical safety:</strong> These measurements and any alert thresholds must be validated for the intended clinical workflow by qualified healthcare professionals. The website is not a diagnostic tool or emergency service.</p>
   </section>
 
   <section class="how-section" id="how-it-works">
     <div class="section-wrap how-inner">
       <div class="section-heading align-left">
-        <span class="eyebrow">How it works</span><h2>From kiosk to care team.</h2>
+        <span class="eyebrow">How it works</span>
+        <h2>From kiosk to care team.</h2>
         <p>Each new mother is registered once. Future kiosk visits use the same patient ID, building a continuous reading history instead of duplicate patient records.</p>
       </div>
       <ol class="steps">
-        <li><span>01</span><div><h3>Register or identify</h3><p>The mother creates an account once, then uses her patient ID.</p></div></li>
-        <li><span>02</span><div><h3>Take measurements</h3><p>Temperature, heart rate and kick count are captured and submitted securely.</p></div></li>
-        <li><span>03</span><div><h3>Review readings</h3><p>The doctor dashboard displays the latest readings, history and alerts for clinical review.</p></div></li>
+        <li><span>01</span><div><h3>Register or identify</h3><p>The doctor registers the patient and gives her a Patient ID. Kiosk staff use that ID to identify her at each visit.</p></div></li>
+        <li><span>02</span><div><h3>Take measurements</h3><p>Heart rate, SpO₂, temperature and baby movement are recorded and submitted.</p></div></li>
+        <li><span>03</span><div><h3>Review readings</h3><p>Doctors log in to see the latest readings, history and alerts.</p></div></li>
       </ol>
     </div>
   </section>
 
   <section class="cta-section section-wrap" id="about">
-    <div><span class="eyebrow">About the project</span><h2>Enate — IETP Group 93.</h2><p>Developed as an Integrated Engineering Team Project at Addis Ababa Science and Technology University, Enate explores a modular maternal-monitoring kiosk website.</p></div>
-    <a class="button button-light" href="about.html">About and privacy</a>
+    <div>
+      <span class="eyebrow">About the project</span>
+      <h2>Enate — IETP Group 93.</h2>
+      <p>Developed as an Integrated Engineering Team Project at Addis Ababa Science and Technology University, Enate explores a modular maternal-monitoring kiosk connected to the care team.</p>
+    </div>
+    <div>
+            <a class="button button-light" href="about.html">About and privacy</a>
+
+    </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <a class="brand" href="index.html"><span class="brand-mark">E</span><span>Enate</span></a>
   <span>© <span data-year></span> Enate · IETP Group 93 · AASTU</span>
+  <span><a href="kiosk.html">Kiosk</a> · <a href="login.html">Login</a></span>
   <span>Educational project prototype</span>
 </footer>
+<script src="js/language.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>
