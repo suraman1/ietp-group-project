@@ -1,6 +1,8 @@
 let patient = null;
 let timer = null;
 let values = null;
+let isSaving = false;
+let pendingSubmissionKey = null;
 
 const message = (text, kind = "") => {
   const box = byId("message");
@@ -19,16 +21,20 @@ async function poll() {
   byId("hr").textContent = show(values?.heart_rate, " bpm");
   byId("spo2").textContent = show(values?.spo2, "%");
   byId("temp").textContent = show(values?.temperature, " °C");
-  byId("save").disabled = !(
-    values &&
-    values.heart_rate !== null &&
-    values.spo2 !== null
-  );
+  if (!isSaving) {
+    byId("save").disabled = !(
+      values &&
+      values.heart_rate !== null &&
+      values.spo2 !== null
+    );
+  }
 }
 
 function reset() {
   clearInterval(timer);
   patient = null;
+  isSaving = false;
+  pendingSubmissionKey = null;
   byId("startForm").reset();
   byId("checkForm").reset();
   byId("startForm").hidden = false;
@@ -83,14 +89,19 @@ byId("startForm").addEventListener("submit", async (event) => {
 
 byId("checkForm").addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (isSaving || !patient) return;
+  isSaving = true;
   byId("save").disabled = true;
+  pendingSubmissionKey ||= crypto.randomUUID();
   try {
     const { alerts } = await api("/kiosk/save", "POST", {
       patient_id: patient.id,
       kick_count: byId("kicks").value,
       reduced_movement: byId("reduced").checked,
       feelings: byId("feelings").value,
+      submission_key: pendingSubmissionKey,
     });
+    pendingSubmissionKey = null;
     clearInterval(timer);
     if (alerts.some((a) => a.severity === "URGENT")) {
       message("Saved. Please see a nurse or midwife NOW.", "urgent");
@@ -103,7 +114,10 @@ byId("checkForm").addEventListener("submit", async (event) => {
       message("Saved. If you feel unwell or worried, see a nurse or midwife.");
     }
   } catch (error) {
-    message(error.message, "urgent");
+    message(error.message + " You can try Save Reading again.", "urgent");
+    byId("save").disabled = false;
+  } finally {
+    isSaving = false;
   }
 });
 

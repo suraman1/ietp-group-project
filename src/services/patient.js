@@ -58,6 +58,12 @@ const register = async (req, res) => {
       .status(400)
       .json({ error: "patient_code and full_name are required" });
   }
+  if (body.portal_active === true && !phone) {
+    return res.status(400).json({
+      error:
+        "A patient phone number is required before enabling portal account claiming.",
+    });
+  }
   if (age === undefined || pregnancy_week === undefined) {
     return res
       .status(400)
@@ -65,7 +71,7 @@ const register = async (req, res) => {
   }
 
   const created = await pool.query(
-    "INSERT INTO patients (patient_code, full_name, first_name, last_name, age, phone, pregnancy_week, emergency_contact_name, emergency_contact_phone, assigned_doctor_id) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (patient_code) DO NOTHING RETURNING *",
+    "INSERT INTO patients (patient_code, full_name, first_name, last_name, age, phone, pregnancy_week, emergency_contact_name, emergency_contact_phone, assigned_doctor_id, portal_active) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT (patient_code) DO NOTHING RETURNING *",
     [
       code,
       full_name,
@@ -77,6 +83,7 @@ const register = async (req, res) => {
       emergencyName,
       emergencyPhone,
       req.session?.user?.id || null,
+      body.portal_active === true,
     ],
   );
   if (created.rows.length) return res.status(201).json(created.rows[0]);
@@ -162,8 +169,18 @@ const updatePatient = async (req, res) => {
     return res.status(400).json({ error: "Check the age and pregnancy week" });
   }
   const { rows } = await pool.query(
-    "UPDATE patients SET full_name = COALESCE($1, full_name), age = COALESCE($2, age), phone = COALESCE($3, phone), pregnancy_week = COALESCE($4, pregnancy_week), updated_at = NOW() WHERE id = $5 AND assigned_doctor_id = $6 RETURNING *",
-    [full_name, age, phone, pregnancy_week, req.params.id, req.session.user.id],
+    "UPDATE patients SET full_name = COALESCE($1, full_name), age = COALESCE($2, age), phone = COALESCE($3, phone), pregnancy_week = COALESCE($4, pregnancy_week), portal_active = COALESCE($5, portal_active), portal_closed_at = CASE WHEN $5=FALSE THEN NOW() WHEN $5=TRUE THEN NULL ELSE portal_closed_at END, updated_at = NOW() WHERE id = $6 AND assigned_doctor_id = $7 RETURNING *",
+    [
+      full_name,
+      age,
+      phone,
+      pregnancy_week,
+      typeof req.body?.portal_active === "boolean"
+        ? req.body.portal_active
+        : null,
+      req.params.id,
+      req.session.user.id,
+    ],
   );
   if (!rows.length) return res.status(404).json({ error: "Patient not found" });
   res.json(rows[0]);
@@ -224,6 +241,7 @@ const findAlerts = ({
 
 const saveReading = async (input) => {
   const patientId = input.patient_id;
+  const submissionKey = input.submission_key || null;
   const heartRate = optionalNumber(input.heart_rate, 20, 250);
   const spo2 = optionalNumber(input.spo2, 50, 100);
   const kicks = optionalNumber(input.kick_count, 0, 500, true);
@@ -260,7 +278,7 @@ const saveReading = async (input) => {
     }
 
     const { rows } = await client.query(
-      "INSERT INTO readings (patient_id, heart_rate, spo2, kick_count, temperature, feelings, kiosk_staff_id) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *",
+      "INSERT INTO readings (patient_id, heart_rate, spo2, kick_count, temperature, feelings, kiosk_staff_id, submission_key) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT (submission_key) WHERE submission_key IS NOT NULL DO NOTHING RETURNING *",
       [
         patientId,
         heartRate,
@@ -269,8 +287,40 @@ const saveReading = async (input) => {
         temperature,
         feelings,
         input.kiosk_staff_id || null,
+        submissionKey,
       ],
     );
+    if (!rows.length && submissionKey) {
+      const existing = await client.query(
+        "SELECT * FROM readings WHERE submission_key=$1",
+        [submissionKey],
+      );
+      if (
+        !existing.rows.length ||
+        Number(existing.rows[0].patient_id) !== Number(patientId)
+      ) {
+        await client.query("ROLLBACK");
+        return {
+          status: 409,
+          body: {
+            error: "This save request ID was already used for another patient.",
+          },
+        };
+      }
+      const existingAlerts = await client.query(
+        "SELECT alert_type AS type, severity, message FROM alerts WHERE reading_id=$1",
+        [existing.rows[0].id],
+      );
+      await client.query("COMMIT");
+      return {
+        status: 200,
+        body: {
+          reading: existing.rows[0],
+          alerts: existingAlerts.rows,
+          duplicate: true,
+        },
+      };
+    }
     const alerts = findAlerts({
       heartRate,
       spo2,

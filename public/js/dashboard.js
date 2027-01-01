@@ -155,6 +155,53 @@ async function renderDetail() {
 
     el("div", "detail-status", pill(p.status)),
 
+    (() => {
+      const section = el("div", "detail-section");
+      const label = el("label", "checkbox-label");
+      const toggle = el("input", "");
+      toggle.type = "checkbox";
+      toggle.checked = p.portal_active === true;
+      toggle.addEventListener("change", async () => {
+        toggle.disabled = true;
+        try {
+          const updated = await api("/patients/" + p.id, "PUT", {
+            portal_active: toggle.checked,
+          });
+          p.portal_active = updated.portal_active;
+          const status = el(
+            "strong",
+            "",
+            updated.portal_active
+              ? "Active — patient can claim/log in"
+              : "Inactive — patient cannot claim/log in",
+          );
+          section.querySelector(".portal-status-text")?.replaceWith(status);
+          status.className = "portal-status-text";
+        } catch (error) {
+          toggle.checked = !toggle.checked;
+          alert(error.message);
+        } finally {
+          toggle.disabled = false;
+        }
+      });
+      label.append(
+        toggle,
+        document.createTextNode(" Allow patient portal access"),
+      );
+      section.append(
+        el("h3", "", "Patient account access"),
+        label,
+        el(
+          "p",
+          "portal-status-text",
+          p.portal_active
+            ? "Active — patient can claim/log in"
+            : "Inactive — patient cannot claim/log in",
+        ),
+      );
+      return section;
+    })(),
+
     el(
       "div",
       "detail-section",
@@ -428,6 +475,13 @@ byId("patientCreateForm").addEventListener("submit", async (event) => {
   const data = Object.fromEntries(new FormData(event.target));
 
   data.full_name = data.first_name + " " + data.last_name;
+  data.portal_active = data.portal_active === "true";
+
+  if (data.portal_active && !String(data.phone || "").trim()) {
+    byId("patientCreateMessage").textContent =
+      "Enter the patient's phone number before enabling portal account claiming. Phone number remains optional when the account is inactive.";
+    return;
+  }
 
   try {
     const patient = await api("/patients", "POST", data);
@@ -435,7 +489,9 @@ byId("patientCreateForm").addEventListener("submit", async (event) => {
     byId("patientCreateMessage").textContent =
       "Patient registered. Patient ID: " +
       patient.patient_code +
-      " — give this ID to the patient. Portal activation is optional.";
+      (patient.portal_active
+        ? " — patient can now claim the account."
+        : " — account is inactive; patient cannot claim it until you enable access.");
 
     const copy = el(
       "button",
