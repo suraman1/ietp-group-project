@@ -18,15 +18,6 @@ const initDB = async () => {
     "utf8",
   );
   await pool.query(schema);
-  await pool.query(`
-    UPDATE users
-       SET staff_code = CASE WHEN role = 'kiosk_staff'
-         THEN 'STAFF-' || LPAD(id::text, 6, '0')
-         ELSE 'DOC-' || LPAD(id::text, 6, '0') END
-     WHERE staff_code IS NULL OR BTRIM(staff_code) = '';
-    SELECT setval('doctor_id_seq', GREATEST(COALESCE((SELECT MAX(SUBSTRING(staff_code FROM 5)::BIGINT) FROM users WHERE staff_code ~ '^DOC-[0-9]+$'), 0) + 1, 1), false);
-    SELECT setval('staff_id_seq', GREATEST(COALESCE((SELECT MAX(SUBSTRING(staff_code FROM 7)::BIGINT) FROM users WHERE staff_code ~ '^STAFF-[0-9]+$'), 0) + 1, 1), false);
-  `);
 };
 
 module.exports = {

@@ -1,13 +1,10 @@
 const db = require("../config/db");
 const bcrypt = require("bcrypt");
 const crypto = require("crypto");
-
 const normalizeId = (value) =>
   String(value || "")
     .trim()
     .toUpperCase();
-const codeDigest = (value) =>
-  crypto.createHash("sha256").update(String(value)).digest("hex");
 const allowedCodes = (role) =>
   String(
     role === "doctor"
@@ -56,20 +53,9 @@ const register = async (req, res) => {
     return res
       .status(403)
       .json({ error: "Invalid hospital authorization code." });
-  const digest = codeDigest(matched);
   const client = await db.pool.connect();
   try {
     await client.query("BEGIN");
-    const used = await client.query(
-      "SELECT 1 FROM used_authorization_codes WHERE code_hash=$1 FOR UPDATE",
-      [digest],
-    );
-    if (used.rows.length) {
-      await client.query("ROLLBACK");
-      return res.status(409).json({
-        error: "This hospital authorization code has already been used.",
-      });
-    }
     const sequence = role === "doctor" ? "doctor_id_seq" : "staff_id_seq";
     const prefix = role === "doctor" ? "DOC-" : "STAFF-";
     const next = await client.query(`SELECT nextval('${sequence}') AS id`);
@@ -80,10 +66,6 @@ const register = async (req, res) => {
       "INSERT INTO users(full_name,email,passwordhash,role,staff_code) VALUES($1,$2,$3,$4,$5)",
       [fullName, email, hash, role, loginId],
     );
-    await client.query(
-      "INSERT INTO used_authorization_codes(code_hash,used_by_role) VALUES($1,$2)",
-      [digest, role],
-    );
     await client.query("COMMIT");
     return res.status(201).json({
       login_id: loginId,
@@ -93,11 +75,6 @@ const register = async (req, res) => {
     });
   } catch (error) {
     await client.query("ROLLBACK");
-    if (error.code === "23505")
-      return res
-        .status(409)
-        .json({ error: "This authorization code has already been used." });
-    throw error;
   } finally {
     client.release();
   }

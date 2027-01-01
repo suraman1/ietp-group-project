@@ -8,18 +8,10 @@ CREATE TABLE IF NOT EXISTS users (
   created_at   TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
 
-CREATE UNIQUE INDEX IF NOT EXISTS users_staff_code_unique
-  ON users (staff_code) WHERE staff_code IS NOT NULL;
 
 CREATE SEQUENCE IF NOT EXISTS doctor_id_seq START 1;
 CREATE SEQUENCE IF NOT EXISTS staff_id_seq START 1;
 
-CREATE TABLE IF NOT EXISTS used_authorization_codes (
-  id SERIAL PRIMARY KEY,
-  code_hash CHAR(64) NOT NULL UNIQUE,
-  used_by_role VARCHAR(20) NOT NULL CHECK (used_by_role IN ('doctor','kiosk_staff')),
-  used_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
 
 CREATE TABLE IF NOT EXISTS patients (
   id             SERIAL PRIMARY KEY,
